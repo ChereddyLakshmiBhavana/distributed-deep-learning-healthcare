@@ -11,7 +11,11 @@ from model_loader import ModelLoader
 from prediction_service import predict_from_image_bytes, predict_from_base64
 
 
+<<<<<<< HEAD
 def process_job(job, model_loader, engine):
+=======
+def process_job(job):
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
     payload = job['payload']
     task_type = job['task_type']
 
@@ -33,6 +37,12 @@ def process_job(job, model_loader, engine):
         )
 
     if task_type == 'federated_aggregate':
+<<<<<<< HEAD
+=======
+        from distributed_engine import DistributedEngine
+
+        engine = DistributedEngine()
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
         return engine.aggregate_federated_updates(
             model_name=payload['model_name'],
             round_id=payload.get('round_id')
@@ -45,7 +55,10 @@ def main():
     model_loader = ModelLoader()
     model_loader.load_classical_models()
     model_loader.load_cnn_model()
+<<<<<<< HEAD
     model_loader.load_fast_resnet_model()
+=======
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
 
     engine = DistributedEngine()
     print('Distributed worker started. Polling the queue...')
@@ -57,7 +70,11 @@ def main():
             continue
 
         try:
+<<<<<<< HEAD
             result = process_job(job, model_loader, engine)
+=======
+            result = process_job(job)
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
             engine.update_job(job['id'], 'completed', result=result)
             print(f"✓ Completed job {job['id']} ({job['task_type']})")
         except Exception as exc:

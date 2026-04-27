@@ -1,0 +1,3 @@
+timestamp,endpoint,status,model,prediction,confidence,error
+2026-03-20T22:08:48,/predict,failed,,,,No JSON data provided
+2026-03-20T22:12:01,/predict/upload,failed,,,,No file provided

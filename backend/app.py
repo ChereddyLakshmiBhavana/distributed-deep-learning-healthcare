@@ -1146,6 +1146,13 @@ if __name__ == '__main__':
     print("   4. View SHAP visualizations")
     print("\nUse Ctrl+C to stop the server\n")
     
+<<<<<<< HEAD
     debug_mode = os.getenv('FLASK_DEBUG', '0') == '1'
     port = int(os.getenv('PORT', '5000'))
     app.run(debug=debug_mode, host='0.0.0.0', port=port)
+=======
+    host = os.environ.get('HOST', '0.0.0.0')
+    port = int(os.environ.get('PORT', '5000'))
+    debug_mode = os.environ.get('FLASK_DEBUG', 'false').lower() == 'true'
+    app.run(debug=debug_mode, host=host, port=port)
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)

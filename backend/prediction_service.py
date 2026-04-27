@@ -96,7 +96,11 @@ def extract_features_from_image(image):
     ])
 
 
+<<<<<<< HEAD
 def predict_from_image(model_loader, image, model_name='fast_resnet_model'):
+=======
+def predict_from_image(model_loader, image, model_name='random_forest_model'):
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
     """Run inference on a PIL image using the shared model loader."""
     if model_name == 'cnn_model':
         from torchvision import transforms
@@ -108,8 +112,11 @@ def predict_from_image(model_loader, image, model_name='fast_resnet_model'):
         ])
         image_tensor = image_transform(image).unsqueeze(0)
         result = model_loader.predict_cnn(image_tensor)
+<<<<<<< HEAD
     elif model_name == 'fast_resnet_model':
         result = model_loader.predict_fast_resnet(image)
+=======
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
     else:
         features = extract_features_from_image(image)
         result = model_loader.predict_classical(features, model_name)
@@ -117,7 +124,11 @@ def predict_from_image(model_loader, image, model_name='fast_resnet_model'):
     return result
 
 
+<<<<<<< HEAD
 def predict_from_image_bytes(model_loader, image_bytes, model_name='fast_resnet_model', validate=True):
+=======
+def predict_from_image_bytes(model_loader, image_bytes, model_name='random_forest_model', validate=True):
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
     """Decode bytes, optionally validate, and return prediction payload."""
     image = decode_image_bytes(image_bytes)
     validation = validate_chest_xray_image(image) if validate else {'is_valid': True}
@@ -139,7 +150,11 @@ def predict_from_image_bytes(model_loader, image_bytes, model_name='fast_resnet_
     }
 
 
+<<<<<<< HEAD
 def predict_from_base64(model_loader, image_data, model_name='fast_resnet_model', validate=True):
+=======
+def predict_from_base64(model_loader, image_data, model_name='random_forest_model', validate=True):
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
     """Decode a base64 image payload and run inference."""
     if ',' in image_data:
         image_data = image_data.split(',', 1)[1]

@@ -90,6 +90,7 @@ class ModelLoader:
             'naive_bayes': 'naive_bayes_model',
             'naive_bayes_model': 'naive_bayes_model',
             'cnn': 'cnn_model',
+<<<<<<< HEAD
             'cnn_model': 'cnn_model',
             'fast_resnet': 'fast_resnet_model',
             'fast_resnet_model': 'fast_resnet_model',
@@ -100,6 +101,10 @@ class ModelLoader:
             transforms.ToTensor(),
             transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
         ])
+=======
+            'cnn_model': 'cnn_model'
+        }
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
 
     def _resolve_model_name(self, model_name):
         """Normalize model names so API callers can use stable aliases."""

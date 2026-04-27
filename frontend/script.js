@@ -204,6 +204,106 @@ function transitionPreviewToUpload() {
     }, 170);
 }
 
+function replayClass(element, className) {
+    if (!element) {
+        return;
+    }
+
+    element.classList.remove(className);
+    void element.offsetWidth;
+    element.classList.add(className);
+}
+
+function animateReveal(element) {
+    replayClass(element, 'animate-reveal');
+}
+
+function animateCountUp(element, targetValue, duration = 850) {
+    const startTime = performance.now();
+
+    function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const currentValue = (targetValue * easeOut).toFixed(1);
+        element.textContent = `${currentValue}%`;
+
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        }
+    }
+
+    requestAnimationFrame(update);
+}
+
+function initStaggeredEntrance() {
+    const stagedGroups = [
+        document.querySelectorAll('[data-stage="1"]'),
+        document.querySelectorAll('[data-stage="2"]'),
+        document.querySelectorAll('[data-stage="3"]:not(.hidden)')
+    ];
+
+    stagedGroups.forEach((group, stageIndex) => {
+        const delay = stageIndex * 140;
+        setTimeout(() => {
+            group.forEach((element) => {
+                element.classList.add('stage-visible');
+            });
+        }, delay);
+    });
+}
+
+function animateSequence(cardElement, selector) {
+    if (!cardElement || cardElement.classList.contains('hidden')) {
+        return;
+    }
+
+    replayClass(cardElement, 'sequence-active');
+
+    const blocks = cardElement.querySelectorAll(selector);
+    blocks.forEach((block) => {
+        block.style.animation = 'none';
+        void block.offsetWidth;
+        block.style.animation = '';
+    });
+}
+
+function staggerElements(elements, stepMs = 70) {
+    elements.forEach((element, index) => {
+        element.classList.add('stagger-in');
+        element.classList.remove('stagger-visible');
+        element.style.animationDelay = `${index * stepMs}ms`;
+
+        requestAnimationFrame(() => {
+            element.classList.add('stagger-visible');
+        });
+    });
+}
+
+function transitionUploadToPreview() {
+    uploadArea.classList.add('exiting');
+
+    setTimeout(() => {
+        uploadArea.classList.add('hidden');
+        uploadArea.classList.remove('exiting');
+
+        imagePreview.classList.remove('hidden');
+        replayClass(imagePreview, 'entering');
+    }, 210);
+}
+
+function transitionPreviewToUpload() {
+    imagePreview.classList.add('exiting');
+
+    setTimeout(() => {
+        imagePreview.classList.add('hidden');
+        imagePreview.classList.remove('entering', 'exiting');
+
+        uploadArea.classList.remove('hidden');
+        replayClass(uploadArea, 'entering');
+    }, 170);
+}
+
 // Event Listeners
 uploadArea.addEventListener('click', () => imageInput.click());
 imageInput.addEventListener('change', handleImageSelect);
@@ -271,7 +371,13 @@ function handleFile(file) {
         
         // Show preview, hide upload area with transition
         transitionUploadToPreview();
+<<<<<<< HEAD
         setActionButtonsEnabled(backendReady);
+=======
+        predictBtn.disabled = false;
+        reportBtn.disabled = false;
+        explainBtn.disabled = false;
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
         
         // Hide results and errors
         resultsCard.classList.add('hidden');

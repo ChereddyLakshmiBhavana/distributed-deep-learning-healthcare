@@ -1,0 +1,10 @@
+timestamp,endpoint,status,model,prediction,confidence,error
+2026-04-18T22:31:43,/predict,failed,random_forest_model,,,Uploaded image does not appear to be a chest X-ray
+2026-04-18T22:32:32,/predict,failed,random_forest_model,,,Model random_forest_model not loaded
+2026-04-18T22:35:17,/predict/upload,success,random_forest_model,NORMAL,0.501271,
+2026-04-18T22:37:02,/predict,success,random_forest_model,NORMAL,0.558577,
+2026-04-18T22:47:30,/predict/upload,success,random_forest_model,NORMAL,0.501271,
+2026-04-18T22:56:27,/predict,success,random_forest_model,NORMAL,0.558577,
+2026-04-18T22:56:38,/predict/report,success,random_forest_model,NORMAL,0.558577,
+2026-04-19T12:49:12,/predict,success,random_forest_model,NORMAL,0.536731,
+2026-04-19T12:49:19,/predict/report,success,random_forest_model,NORMAL,0.536731,

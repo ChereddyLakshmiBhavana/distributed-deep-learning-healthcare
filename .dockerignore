@@ -1,0 +1,34 @@
+.git
+.gitignore
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Local environments
+.venv/
+venv/
+env/
+
+# Notebook and local artifacts
+notebooks/
+*.ipynb_checkpoints/
+artifacts/
+reports/
+explanations/
+prediction_logs/
+backend/prediction_logs/
+backend/reports/
+backend/explanations/
+backend/distributed_state/
+
+# Raw dataset is huge; do not copy into container image
+data/raw/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

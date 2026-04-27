@@ -4,7 +4,11 @@ This repository now includes a practical distributed-engineering layer in additi
 
 ## What was added
 
+<<<<<<< HEAD
 1. Multi-GPU and multi-node training preparation via the distributed runtime summary and the real DDP trainer.
+=======
+1. Multi-GPU and multi-node training preparation via the distributed runtime summary and launcher.
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
 2. A SQLite-backed async job queue for prediction and aggregation tasks.
 3. A federated learning coordinator that can register sites, store model updates, and run FedAvg aggregation.
 4. Persistent audit logging for jobs, nodes, and federated updates.
@@ -32,6 +36,7 @@ python backend/distributed_worker.py
 
 ## Distributed training launcher
 
+<<<<<<< HEAD
 Inspect the runtime and launch real DDP training with:
 
 ```powershell
@@ -40,6 +45,14 @@ torchrun --standalone --nproc_per_node=<gpus> backend/distributed_ddp_train.py
 
 The notebook also uses the same DDP-ready logic when distributed environment variables are present.
 
+=======
+Inspect the runtime and launch DDP-style training with:
+
+```powershell
+python backend/distributed_launcher.py
+```
+
+>>>>>>> 90660c2 (chore: harden deployment config for cloud/runtime)
 ## Docker
 
 Use the compose file at the repository root to run the backend and frontend as services.
