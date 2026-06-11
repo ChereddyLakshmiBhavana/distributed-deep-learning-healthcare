@@ -1,5 +1,7 @@
 # Distributed Deep Learning for Smart Healthcare Diagnosis
 
+Live demo: https://distributed-deep-learning-healthcare.netlify.app/
+
 ## Project Overview
 An intelligent healthcare diagnostic system that detects pneumonia from chest X-ray images using both classical machine learning and deep learning approaches, with distributed learning capabilities.
 
